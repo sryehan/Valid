@@ -1,0 +1,762 @@
+<!DOCTYPE html><html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Submission Guidelines | VALID Journal</title> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet"> <style> /* Reuse your existing styles from index.html */ * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+        --navy: #0a192f;
+        --green: #00ff88;
+        --light-navy: #112240;
+        --lightest-navy: #233554;
+        --slate: #8892b0;
+        --light-slate: #a8b2d1;
+        --white: #e6f1ff;
+        --transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+    }
+
+    body {
+        font-family: 'Source Sans Pro', sans-serif;
+        background-color: #f8f9fa;
+        color: #333;
+        line-height: 1.6;
+    }
+
+    /* Reuse navbar styles from index.html */
+    .navbar {
+        background-color: rgba(10, 25, 47, 0.95);
+        backdrop-filter: blur(10px);
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 1.5rem 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--green);
+        text-decoration: none;
+    }
+
+    .logo span {
+        color: var(--white);
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 2.5rem;
+    }
+
+    .nav-links a {
+        color: var(--light-slate);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: var(--transition);
+        position: relative;
+    }
+
+    .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--green);
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+
+    /* Main Content */
+    .main-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 100px 20px 60px;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .page-header h1 {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 2.8rem;
+        color: var(--navy);
+        margin-bottom: 15px;
+    }
+
+    .page-header p {
+        color: #666;
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    /* Guidelines Sections */
+    .guidelines-container {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 40px;
+    }
+
+    .sidebar-nav {
+        position: sticky;
+        top: 120px;
+        background: white;
+        border-radius: 10px;
+        padding: 25px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        height: fit-content;
+    }
+
+    .sidebar-nav h3 {
+        font-family: 'Montserrat', sans-serif;
+        color: var(--navy);
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--green);
+    }
+
+    .sidebar-nav ul {
+        list-style: none;
+    }
+
+    .sidebar-nav li {
+        margin-bottom: 12px;
+    }
+
+    .sidebar-nav a {
+        display: block;
+        padding: 12px 15px;
+        color: #555;
+        text-decoration: none;
+        border-radius: 6px;
+        transition: var(--transition);
+        border-left: 3px solid transparent;
+    }
+
+    .sidebar-nav a:hover,
+    .sidebar-nav a.active {
+        background: rgba(0, 255, 136, 0.08);
+        color: var(--navy);
+        border-left-color: var(--green);
+    }
+
+    /* Content Sections */
+    .content-sections {
+        background: white;
+        border-radius: 10px;
+        padding: 40px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+
+    .section {
+        margin-bottom: 50px;
+        scroll-margin-top: 120px;
+    }
+
+    .section h2 {
+        font-family: 'Montserrat', sans-serif;
+        color: var(--navy);
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--green);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .section h2 i {
+        color: var(--green);
+    }
+
+    .info-card {
+        background: #f8f9fa;
+        border-left: 4px solid var(--green);
+        padding: 20px;
+        border-radius: 6px;
+        margin-bottom: 25px;
+    }
+
+    .info-card h4 {
+        color: var(--navy);
+        margin-bottom: 10px;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Requirements Table */
+    .requirements-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 25px 0;
+    }
+
+    .requirements-table th,
+    .requirements-table td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #eee;
+    }
+
+    .requirements-table th {
+        background: var(--navy);
+        color: white;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    .requirements-table tr:hover {
+        background: rgba(0, 255, 136, 0.03);
+    }
+
+    .requirements-table td:first-child {
+        font-weight: 600;
+        color: var(--navy);
+    }
+
+    /* Process Timeline */
+    .process-timeline {
+        position: relative;
+        padding-left: 30px;
+        margin: 30px 0;
+    }
+
+    .process-timeline::before {
+        content: '';
+        position: absolute;
+        left: 7px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: var(--green);
+    }
+
+    .timeline-item {
+        position: relative;
+        margin-bottom: 40px;
+    }
+
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -26px;
+        top: 5px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--green);
+        border: 3px solid white;
+        box-shadow: 0 0 0 3px var(--green);
+    }
+
+    .timeline-title {
+        font-family: 'Montserrat', sans-serif;
+        color: var(--navy);
+        margin-bottom: 10px;
+        font-size: 1.2rem;
+    }
+
+    /* Fees Table */
+    .fees-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 25px 0;
+    }
+
+    .fees-table th,
+    .fees-table td {
+        padding: 15px;
+        text-align: left;
+        border: 1px solid #ddd;
+    }
+
+    .fees-table th {
+        background: var(--navy);
+        color: white;
+    }
+
+    .fees-table .highlight {
+        background: rgba(0, 255, 136, 0.1);
+        font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+        .guidelines-container {
+            grid-template-columns: 1fr;
+        }
+        
+        .sidebar-nav {
+            position: static;
+            margin-bottom: 30px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .page-header h1 {
+            font-size: 2.2rem;
+        }
+        
+        .content-sections {
+            padding: 25px;
+        }
+        
+        .requirements-table,
+        .fees-table {
+            font-size: 0.9rem;
+        }
+    }
+    
+    /* Reuse footer styles from index.html */
+    .footer {
+        background: var(--navy);
+        color: var(--light-slate);
+        padding: 40px 0 20px;
+    }
+</style>
+</head> <body> <!-- Navigation (Reuse from index.html) --> <nav class="navbar"> <a href="index.html" class="logo"> <i class="fas fa-shield-check"></i> VALID<span>Journal</span> </a>
+
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="guidelines.html" class="active">Guidelines</a>
+        <a href="editorial-board.html">Editorial Board</a>
+        <a href="submit.html">Submit Paper</a>
+        <a href="login.html">Login</a>
+    </div>
+    
+    <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fas fa-bars"></i>
+    </button>
+</nav>
+
+<!-- Main Content -->
+<div class="main-container">
+    <div class="page-header">
+        <h1>Submission Guidelines</h1>
+        <p>Complete instructions for submitting research to VALID Journal. Please read carefully before submission.</p>
+    </div>
+
+    <div class="guidelines-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar-nav">
+            <h3>Quick Navigation</h3>
+            <ul>
+                <li><a href="#general" class="active">General Guidelines</a></li>
+                <li><a href="#video-proof">Video Proof Requirements</a></li>
+                <li><a href="#ai-policy">AI Usage Policy</a></li>
+                <li><a href="#defense-protocol">Live Defense Protocol</a></li>
+                <li><a href="#review-process">Review Process</a></li>
+                <li><a href="#fees">Publication Fees</a></li>
+                <li><a href="#ethics">Ethics & Policies</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="content-sections">
+            <!-- General Guidelines -->
+            <section id="general" class="section">
+                <h2><i class="fas fa-book"></i> General Submission Guidelines</h2>
+                
+                <div class="info-card">
+                    <h4>Important Notice</h4>
+                    <p>VALID Journal uses a unique video-authenticated submission process. Traditional submissions without video proof will be returned without review.</p>
+                </div>
+
+                <h3>Manuscript Requirements</h3>
+                <table class="requirements-table">
+                    <thead>
+                        <tr>
+                            <th>Requirement</th>
+                            <th>Specification</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>File Format</td>
+                            <td>PDF only (LaTeX or Word source files optional)</td>
+                        </tr>
+                        <tr>
+                            <td>Length</td>
+                            <td>Research Articles: 3000-8000 words, Review Articles: 4000-10000 words</td>
+                        </tr>
+                        <tr>
+                            <td>Language</td>
+                            <td>English only (US or UK spelling consistently)</td>
+                        </tr>
+                        <tr>
+                            <td>Structure</td>
+                            <td>Title, Abstract, Keywords, Introduction, Methods, Results, Discussion, Conclusion, References</td>
+                        </tr>
+                        <tr>
+                            <td>References</td>
+                            <td>APA 7th edition or IEEE format (consistent throughout)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>What We Publish</h3>
+                <ul style="margin-left: 20px; margin-top: 15px;">
+                    <li>Original research articles with novel contributions</li>
+                    <li>Review articles summarizing state-of-the-art</li>
+                    <li>Methodology papers with new techniques</li>
+                    <li>Case studies in applied AI and engineering</li>
+                    <li>Short communications of significant preliminary results</li>
+                </ul>
+            </section>
+
+            <!-- Video Proof Requirements -->
+            <section id="video-proof" class="section">
+                <h2><i class="fas fa-video"></i> Video Proof Requirements</h2>
+                
+                <div class="info-card">
+                    <h4>Why Video Proof?</h4>
+                    <p>To combat AI-generated research fraud, we require authors to demonstrate their actual research process through video evidence.</p>
+                </div>
+
+                <h3>Video Specifications</h3>
+                <table class="requirements-table">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Requirement</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Duration</td>
+                            <td>5-10 minutes (strict limit)</td>
+                        </tr>
+                        <tr>
+                            <td>Format</td>
+                            <td>MP4, MOV, or AVI (H.264 codec recommended)</td>
+                        </tr>
+                        <tr>
+                            <td>Size</td>
+                            <td>Maximum 500MB</td>
+                        </tr>
+                        <tr>
+                            <td>Content</td>
+                            <td>Must show actual research process (code execution, experiment setup, data collection)</td>
+                        </tr>
+                        <tr>
+                            <td>Audio</td>
+                            <td>Optional but recommended (explaining the process)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>What to Include in Your Video</h3>
+                <div class="process-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-title">Introduction (30-60 seconds)</div>
+                        <p>Show yourself and briefly explain what the video will demonstrate.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-title">Process Demonstration (4-8 minutes)</div>
+                        <p>Screen recording or physical demonstration of your research methodology.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-title">Key Results (1-2 minutes)</div>
+                        <p>Show the actual results or outputs mentioned in your paper.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Usage Policy -->
+            <section id="ai-policy" class="section">
+                <h2><i class="fas fa-robot"></i> AI Usage Policy</h2>
+                
+                <div class="info-card">
+                    <h4>Our Philosophy</h4>
+                    <p>We embrace AI as a research tool but require transparency and accountability.</p>
+                </div>
+
+                <h3>Permitted AI Uses</h3>
+                <ul style="margin-left: 20px; margin-top: 15px; margin-bottom: 25px;">
+                    <li>Grammar and style improvement</li>
+                    <li>Code debugging and optimization</li>
+                    <li>Literature review assistance</li>
+                    <li>Data analysis and visualization</li>
+                    <li>Translation of your own work</li>
+                </ul>
+
+                <h3>Required Disclosures</h3>
+                <p>Authors must include a statement in their manuscript detailing:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Which AI tools were used</li>
+                    <li>For what purposes they were used</li>
+                    <li>How the outputs were verified and validated</li>
+                </ul>
+
+                <h3>Prohibited Uses</h3>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Fabricating research data or results</li>
+                    <li>Generating complete sections without human intellectual input</li>
+                    <li>Creating fake references or citations</li>
+                    <li>Plagiarizing AI-generated content</li>
+                </ul>
+            </section>
+
+            <!-- Live Defense Protocol -->
+            <section id="defense-protocol" class="section">
+                <h2><i class="fas fa-shield-alt"></i> Live Defense Protocol</h2>
+                
+                <div class="info-card">
+                    <h4>The VALID Difference</h4>
+                    <p>Every accepted paper must be defended in a live video session before publication.</p>
+                </div>
+
+                <h3>Defense Process</h3>
+                <table class="requirements-table">
+                    <thead>
+                        <tr>
+                            <th>Stage</th>
+                            <th>Description</th>
+                            <th>Duration</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1. Preparation</td>
+                            <td>Authors receive questions from reviewers in advance</td>
+                            <td>48 hours before defense</td>
+                        </tr>
+                        <tr>
+                            <td>2. Presentation</td>
+                            <td>Author presents key methodology and results</td>
+                            <td>10 minutes</td>
+                        </tr>
+                        <tr>
+                            <td>3. Q&A Session</td>
+                            <td>Questions from reviewers and editorial board</td>
+                            <td>15 minutes</td>
+                        </tr>
+                        <tr>
+                            <td>4. Deliberation</td>
+                            <td>Private discussion among reviewers</td>
+                            <td>5 minutes</td>
+                        </tr>
+                        <tr>
+                            <td>5. Decision</td>
+                            <td>Immediate feedback and decision announcement</td>
+                            <td>5 minutes</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Technical Requirements</h3>
+                <ul style="margin-left: 20px; margin-top: 15px;">
+                    <li>Stable internet connection (minimum 5 Mbps upload)</li>
+                    <li>Webcam and microphone</li>
+                    <li>Screen sharing capability</li>
+                    <li>Quiet environment with professional background</li>
+                </ul>
+            </section>
+
+            <!-- Review Process -->
+            <section id="review-process" class="section">
+                <h2><i class="fas fa-user-check"></i> Review Process</h2>
+                
+                <div class="info-card">
+                    <h4>Paid Peer Review</h4>
+                    <p>Our reviewers are compensated for their time, ensuring thorough and timely reviews.</p>
+                </div>
+
+                <h3>Timeline</h3>
+                <div class="process-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-title">Initial Screening (48 hours)</div>
+                        <p>Check for completeness, scope, and basic requirements.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-title">Paid Peer Review (7-14 days)</div>
+                        <p>Two expert reviewers provide detailed feedback.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-title">Author Revision (14 days)</div>
+                        <p>Authors address reviewer comments.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-title">Live Defense (Scheduled)</div>
+                        <p>30-minute video defense session.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-title">Final Decision (24 hours)</div>
+                        <p>Publication decision after successful defense.</p>
+                    </div>
+                </div>
+
+                <h3>Reviewer Compensation</h3>
+                <ul style="margin-left: 20px; margin-top: 15px;">
+                    <li>$100 per completed review (detailed feedback required)</li>
+                    <li>Additional $50 for participating in live defense</li>
+                    <li>Payment within 7 days of completed review</li>
+                    <li>Verified reviewers receive priority for future assignments</li>
+                </ul>
+            </section>
+
+            <!-- Publication Fees -->
+            <section id="fees" class="section">
+                <h2><i class="fas fa-money-check-alt"></i> Publication Fees</h2>
+                
+                <div class="info-card">
+                    <h4>Transparent Pricing</h4>
+                    <p>Fees are only charged upon acceptance to cover our paid peer-review system.</p>
+                </div>
+
+                <h3>Fee Structure</h3>
+                <table class="fees-table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Standard Fee</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Submission Fee</td>
+                            <td>$50</td>
+                            <td>Non-refundable, covers initial processing</td>
+                        </tr>
+                        <tr class="highlight">
+                            <td>Article Processing Charge (APC)</td>
+                            <td>$900</td>
+                            <td>Only if accepted after successful defense</td>
+                        </tr>
+                        <tr>
+                            <td>Waived APC (Developing Countries)</td>
+                            <td>$0</td>
+                            <td>For authors from eligible countries</td>
+                        </tr>
+                        <tr>
+                            <td>Expedited Review</td>
+                            <td>+$200</td>
+                            <td>Review within 5 business days</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>What's Included in APC</h3>
+                <ul style="margin-left: 20px; margin-top: 15px;">
+                    <li>Paid peer review by 2 experts</li>
+                    <li>Live defense coordination and hosting</li>
+                    <li>Professional copyediting and typesetting</li>
+                    <li>DOI assignment and indexing</li>
+                    <li>Permanent archiving and open access</li>
+                    <li>Defense video summary publication</li>
+                </ul>
+            </section>
+
+            <!-- Ethics & Policies -->
+            <section id="ethics" class="section">
+                <h2><i class="fas fa-balance-scale"></i> Ethics & Policies</h2>
+                
+                <h3>Author Responsibilities</h3>
+                <ul style="margin-left: 20px; margin-top: 15px;">
+                    <li>Original work not published elsewhere</li>
+                    <li>Proper attribution of all sources</li>
+                    <li>Disclosure of conflicts of interest</li>
+                    <li>Accurate representation of research</li>
+                    <li>Availability for live defense</li>
+                </ul>
+
+                <h3>Plagiarism Policy</h3>
+                <p>We use advanced plagiarism detection software. Any plagiarism results in:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Immediate rejection</li>
+                    <li>Notification to author's institution</li>
+                    <li>3-year ban from submitting to VALID</li>
+                </ul>
+
+                <h3>Appeals Process</h3>
+                <p>Authors may appeal decisions within 14 days by:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Submitting a detailed appeal letter</li>
+                    <li>Providing additional evidence</li>
+                    <li>Requesting third-party review (additional fee applies)</li>
+                </ul>
+            </section>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer" style="padding: 40px 5%;">
+    <div style="text-align: center;">
+        <h4 style="color: white; margin-bottom: 20px;">Ready to Submit?</h4>
+        <a href="submit.html" style="display: inline-block; background: var(--green); color: var(--navy); padding: 12px 30px; border-radius: 5px; text-decoration: none; font-weight: 600; margin-bottom: 30px;">
+            <i class="fas fa-paper-plane"></i> Submit Your Paper
+        </a>
+        <div style="color: var(--light-slate); font-size: 0.9rem; margin-top: 20px;">
+            <p>&copy; 2024 VALID Journal. All rights reserved.</p>
+            <p>Questions? Contact: guidelines@valid-journal.org</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle (same as index.html)
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    
+    if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // Update active sidebar link on scroll
+    const sections = document.querySelectorAll('.section');
+    const sidebarLinks = document.querySelectorAll('.sidebar-nav a');
+    
+    window.addEventListener('scroll', () => {
+        let current = '';
+        
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if (scrollY >= (sectionTop - 150)) {
+                current = section.getAttribute('id');
+            }
+        });
+        
+        sidebarLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${current}`) {
+                link.classList.add('active');
+            }
+        });
+    });
+</script>
+</body> </html>

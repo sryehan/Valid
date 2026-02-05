@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | VALID Journal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #0a192f;
+            --green: #00ff88;
+            --light-navy: #112240;
+            --lightest-navy: #233554;
+            --slate: #8892b0;
+            --light-slate: #a8b2d1;
+            --white: #e6f1ff;
+            --sidebar-width: 260px;
+            --header-height: 70px;
+            --transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .dashboard-header {
+            background: white;
+            height: var(--header-height);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--navy);
+            cursor: pointer;
+            display: none;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+            color: var(--green);
+        }
+
+        .logo-text h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            color: var(--navy);
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--slate);
+            margin-top: 2px;
+        }
+
+        .header-right {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 30px;
+            transition: var(--transition);
+        }
+
+        .user-profile:hover {
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--green) 0%, var(--navy) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .user-info h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            color: var(--navy);
+        }
+
+        .user-info p {
+            font-size: 0.8rem;
+            color: var(--slate);
+        }
+
+        .notification-bell {
+            position: relative;
+            font-size: 1.3rem;
+            color: var(--navy);
+            cursor: pointer;
+        }
+
+        .notification-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff4757;
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - var(--header-height));
+            margin-top: var(--header-height);
+        }
+
+        /* Sidebar */
+        .dashboard-sidebar {
+            width: var(--sidebar-width);
+            background: white;
+            border-right: 1px solid #eee;
+            padding: 25px 0;
+            position: fixed;
+            top: var(--header-height);
+            left: 0;
+            bottom: 0;
+            overflow-y: auto;
+            transition: var(--transition);
+        }
+
+        .sidebar-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0 25px;
+            margin-bottom: 15px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #555;
+            text-decoration: none;
+            padding: 12px 25px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .sidebar-menu a:hover {
+            background: rgba(0, 255, 136, 0.08);
+            color: var(--navy);
+        }
+
+        .sidebar-menu a.active {
+            background: rgba(0, 255, 136, 0.15);
+            color: var(--navy);
+            font-weight: 600;
+            border-right: 4px solid var(--green);
+        }
+
+        .sidebar-menu i {
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .menu-badge {
+            margin-left: auto;
+            background: var(--green);
+            color: var(--navy);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 10px;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .dashboard-content {
+            flex: 1;
+            padding: 30px;
+            margin-left: var(--sidebar-width);
+            transition: var(--transition);
+        }
+
+        .content-header {
+            margin-bottom: 30px;
+        }
+
+        .welcome-message h1 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--navy);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .welcome-message p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .stat-card:nth-child(1) .stat-icon {
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--green);
+        }
+
+        .stat-card:nth-child(2) .stat-icon {
+            background: rgba(52, 152, 219, 0.1);
+            color: #3498db;
+        }
+
+        .stat-card:nth-child(3) .stat-icon {
+            background: rgba(155, 89, 182, 0.1);
+            color: #9b59b6;
+        }
+
+        .stat-card:nth-child(4) .stat-icon {
+            background: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+        }
+
+        .stat-info h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            color: var(--navy);
+            margin-bottom: 5px;
+        }
+
+        .stat-info p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+
+        .section-title-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-title-bar h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--navy);
+            font-size: 1.5rem;
+        }
+
+        .view-all {
+            color: var(--green);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .view-all:hover {
+            color: var(--navy);
+            text-decoration: underline;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .action-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .action-card:hover {
+            background: white;
+            border-color: var(--green);
+            transform: translateY(-3px);
+        }
+
+        .action-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 255, 136, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: var(--green);
+            font-size: 1.3rem;
+        }
+
+        .action-card h4 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--navy);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .action-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Recent Activity */
+        .activity-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+
+        .activity-timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .activity-timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e0e0e0;
+        }
+
+        .activity-item {
+            position: relative;
+            margin-bottom: 25px;
+            padding-left: 20px;
+        }
+
+        .activity-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--green);
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px var(--green);
+        }
+
+        .activity-date {
+            font-size: 0.85rem;
+            color: #999;
+            margin-bottom: 5px;
+        }
+
+        .activity-text {
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .activity-details {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .activity-paper-id {
+            display: inline-block;
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--green);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            margin: 0 5px;
+        }
+
+        /* Papers Table */
+        .papers-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .papers-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .papers-table th {
+            text-align: left;
+            padding: 15px;
+            background: #f8f9fa;
+            color: var(--navy);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            border-bottom: 2px solid #eee;
+        }
+
+        .papers-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            color: #555;
+        }
+
+        .papers-table tr:hover {
+            background: rgba(0, 255, 136, 0.03);
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-submitted {
+            background: rgba(52, 152, 219, 0.1);
+            color: #3498db;
+        }
+
+        .status-review {
+            background: rgba(241, 196, 15, 0.1);
+            color: #f1c40f;
+        }
+
+        .status-revision {
+            background: rgba(155, 89, 182, 0.1);
+            color: #9b59b6;
+        }
+
+        .status-defense {
+            background: rgba(230, 126, 34, 0.1);
+            color: #e67e22;
+        }
+
+        .status-published {
+            background: rgba(46, 204, 113, 0.1);
+            color: #2ecc71;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .table-btn {
+            padding: 6px 12px;
+            border-radius: 4px;
+            border: none;
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--green);
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .table-btn:hover {
+            background: var(--green);
+            color: white;
+        }
+
+        /* Upcoming Defense */
+        .defense-card {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--light-navy) 100%);
+            border-radius: 12px;
+            padding: 30px;
+            color: white;
+            margin-top: 40px;
+        }
+
+        .defense-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .defense-info {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .defense-item {
+            flex: 1;
+        }
+
+        .defense-label {
+            color: var(--light-slate);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .defense-value {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+        }
+
+        .defense-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        /* Footer */
+        .dashboard-footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            text-align: center;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .dashboard-sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .dashboard-sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .dashboard-content {
+                margin-left: 0;
+            }
+            
+            .sidebar-overlay {
+                position: fixed;
+                top: var(--header-height);
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 999;
+                display: none;
+            }
+            
+            .sidebar-overlay.active {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-header {
+                padding: 0 15px;
+            }
+            
+            .logo-text h2 {
+                font-size: 1.1rem;
+            }
+            
+            .user-info {
+                display: none;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .action-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .defense-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .papers-table {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Profile Dropdown */
+        .profile-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            width: 250px;
+            display: none;
+            z-index: 1001;
+        }
+
+        .profile-dropdown.active {
+            display: block;
+        }
+
+        .dropdown-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .dropdown-header h4 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--navy);
+            margin-bottom: 5px;
+        }
+
+        .dropdown-header p {
+            color: var(--slate);
+            font-size: 0.9rem;
+        }
+
+        .dropdown-menu {
+            list-style: none;
+            padding: 10px 0;
+        }
+
+        .dropdown-menu li {
+            margin: 0;
+        }
+
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: #555;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .dropdown-menu a:hover {
+            background: rgba(0, 255, 136, 0.08);
+            color: var(--navy);
+        }
+
+        .dropdown-menu i {
+            width: 20px;
+            color: var(--green);
+        }
+
+        .dropdown-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #eee;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="dashboard-header">
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <div class="header-left">
+            <div class="header-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-shield-check"></i>
+                </div>
+                <div class="logo-text">
+                    <h2>VALID Dashboard</h2>
+                    <p>Author Portal</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="notification-bell" id="notificationBell">
+                <i class="fas fa-bell"></i>
+                <span class="notification-count">3</span>
+            </div>
+            
+            <div class="user-profile" id="userProfile">
+                <div class="user-avatar">
+                    SR
+                </div>
+                <div class="user-info">
+                    <h4>Shahariar Ryehan</h4>
+                    <p>Author & Researcher</p>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+
+        <!-- Profile Dropdown -->
+        <div class="profile-dropdown" id="profileDropdown">
+            <div class="dropdown-header">
+                <h4>Shahariar Ryehan</h4>
+                <p>shahariar@valid-journal.org</p>
+            </div>
+            <ul class="dropdown-menu">
+                <li><a href="#"><i class="fas fa-user-circle"></i> My Profile</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Account Settings</a></li>
+                <li><a href="#"><i class="fas fa-credit-card"></i> Billing</a></li>
+                <li><a href="#"><i class="fas fa-question-circle"></i> Help Center</a></li>
+                <li><a href="#"><i class="fas fa-shield-alt"></i> Privacy & Security</a></li>
+            </ul>
+            <div class="dropdown-footer">
+                <a href="login.html" class="table-btn" style="width: 100%; text-align: center;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+        <div class="sidebar-section">
+            <h3 class="section-title">Main</h3>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active"><i class="fas fa-home"></i> Dashboard <span class="menu-badge">2</span></a></li>
+                <li><a href="submit.html"><i class="fas fa-plus-circle"></i> New Submission</a></li>
+                <li><a href="#"><i class="fas fa-history"></i> Submission History</a></li>
+                <li><a href="#"><i class="fas fa-tasks"></i> Under Review</a></li>
+                <li><a href="#"><i class="fas fa-clock"></i> Pending Decisions</a></li>
+                <li><a href="#"><i class="fas fa-check-circle"></i> Published Papers</a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-section">
+            <h3 class="section-title">Defense</h3>
+            <ul class="sidebar-menu">
+                <li><a href="#"><i class="fas fa-video"></i> Video Defense <span class="menu-badge">1</span></a></li>
+                <li><a href="#"><i class="fas fa-calendar-check"></i> Schedule Defense</a></li>
+                <li><a href="#"><i class="fas fa-file-video"></i> Defense Recordings</a></li>
+                <li><a href="#"><i class="fas fa-comments"></i> Defense Feedback</a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-section">
+            <h3 class="section-title">Review</h3>
+            <ul class="sidebar-menu">
+                <li><a href="#"><i class="fas fa-user-check"></i> Become Reviewer</a></li>
+                <li><a href="#"><i class="fas fa-star"></i> Reviewer Dashboard</a></li>
+                <li><a href="#"><i class="fas fa-money-check-alt"></i> Reviewer Compensation</a></li>
+                <li><a href="#"><i class="fas fa-certificate"></i> Reviewer Badges</a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-section">
+            <h3 class="section-title">Account</h3>
+            <ul class="sidebar-menu">
+                <li><a href="#"><i class="fas fa-user-edit"></i> Profile Settings</a></li>
+                <li><a href="#"><i class="fas fa-lock"></i> Security</a></li>
+                <li><a href="#"><i class="fas fa-bell"></i> Notifications</a></li>
+                <li><a href="#"><i class="fas fa-question-circle"></i> Help & Support</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-content" id="dashboardContent">
+        <!-- Welcome Message -->
+        <div class="content-header">
+            <div class="welcome-message">
+                <h1>Welcome back, Shahariar! 👋</h1>
+                <p>Here's what's happening with your research submissions today.</p>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card" onclick="location.href='#'">
+                <div class="stat-icon">
+                    <i class="fas fa-file-upload"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>3</h3>
+                    <p>Submitted Papers</p>
+                </div>
+            </div>
+
+            <div class="stat-card" onclick="location.href='#'">
+                <div class="stat-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>1</h3>
+                    <p>Under Review</p>
+                </div>
+            </div>
+
+            <div class="stat-card" onclick="location.href='#'">
+                <div class="stat-icon">
+                    <i class="fas fa-video"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>1</h3>
+                    <p>Scheduled Defenses</p>
+                </div>
+            </div>
+
+            <div class="stat-card" onclick="location.href='#'">
+                <div class="stat-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>2</h3>
+                    <p>Published Papers</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <div class="section-title-bar">
+                <h2>Quick Actions</h2>
+                <a href="#" class="view-all">View All</a>
+            </div>
+            
+            <div class="action-grid">
+                <div class="action-card" onclick="location.href='submit.html'">
+                    <div class="action-icon">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <h4>Submit New Paper</h4>
+                    <p>Submit a new research manuscript with video proof</p>
+                </div>
+
+                <div class="action-card" onclick="location.href='#'">
+                    <div class="action-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h4>Schedule Defense</h4>
+                    <p>Schedule your video defense session</p>
+                </div>
+
+                <div class="action-card" onclick="location.href='#'">
+                    <div class="action-icon">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <h4>Upload Revision</h4>
+                    <p>Submit revised manuscript based on reviews</p>
+                </div>
+
+                <div class="action-card" onclick="location.href='#'">
+                    <div class="action-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h4>Download Certificate</h4>
+                    <p>Download publication certificates</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="activity-section">
+            <div class="section-title-bar">
+                <h2>Recent Activity</h2>
+                <a href="#" class="view-all">View All Activity</a>
+            </div>
+            
+            <div class="activity-timeline">
+                <div class="activity-item">
+                    <div class="activity-date">Today, 10:30 AM</div>
+                    <div class="activity-text">Reviewer feedback received for <span class="activity-paper-id">VALID-2024-015</span></div>
+                    <div class="activity-details">Dr. Maria Schmidt provided detailed comments on your methodology section. Revision required within 14 days.</div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-date">Yesterday, 3:45 PM</div>
+                    <div class="activity-text">Video defense scheduled for <span class="activity-paper-id">VALID-2024-012</span></div>
+                    <div class="activity-details">Your video defense is scheduled for February 20, 2024 at 2:00 PM CET.</div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-date">Feb 5, 2024</div>
+                    <div class="activity-text">Paper submitted: <span class="activity-paper-id">VALID-2024-015</span></div>
+                    <div class="activity-details">"Acoustic Resonator Design using AI-assisted Optimization" submitted successfully.</div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-date">Jan 28, 2024</div>
+                    <div class="activity-text">Paper published: <span class="activity-paper-id">VALID-2023-089</span></div>
+                    <div class="activity-details">"Neural Networks in MEMS Sensor Calibration" is now published and indexed.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Papers Table -->
+        <div class="papers-section">
+            <div class="section-title-bar">
+                <h2>Your Papers</h2>
+                <a href="#" class="view-all">View All Papers</a>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="papers-table">
+                    <thead>
+                        <tr>
+                            <th>Paper ID</th>
+                            <th>Title</th>
+                            <th>Submission Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>VALID-2024-015</td>
+                            <td>Acoustic Resonator Design using AI-assisted Optimization</td>
+                            <td>Feb 5, 2024</td>
+                            <td><span class="status-badge status-review">Under Review</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="table-btn"><i class="fas fa-eye"></i> View</button>
+                                    <button class="table-btn"><i class="fas fa-edit"></i> Revise</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>VALID-2024-012</td>
+                            <td>Machine Learning Approaches to MEMS Calibration</td>
+                            <td>Jan 15, 2024</td>
+                            <td><span class="status-badge status-defense">Defense Scheduled</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="table-btn"><i class="fas fa-video"></i> Join</button>
+                                    <button class="table-btn"><i class="fas fa-calendar"></i> Reschedule</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>VALID-2023-089</td>
+                            <td>Neural Networks in MEMS Sensor Calibration</td>
+                            <td>Dec 10, 2023</td>
+                            <td><span class="status-badge status-published">Published</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="table-btn"><i class="fas fa-download"></i> PDF</button>
+                                    <button class="table-btn"><i class="fas fa-share"></i> Share</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>VALID-2023-078</td>
+                            <td>AI-Generated Research Verification Methods</td>
+                            <td>Nov 20, 2023</td>
+                            <td><span class="status-badge status-published">Published</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="table-btn"><i class="fas fa-download"></i> PDF</button>
+                                    <button class="table-btn"><i class="fas fa-chart-line"></i> Stats</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Upcoming Defense -->
+        <div class="defense-card">
+            <h3><i class="fas fa-video"></i> Upcoming Video Defense</h3>
+            <div class="defense-info">
+                <div class="defense-item">
+                    <div class="defense-label">Paper Title</div>
+                    <div class="defense-value">MEMS Calibration with ML</div>
+                </div>
+                <div class="defense-item">
+                    <div class="defense-label">Date & Time</div>
+                    <div class="defense-value">Feb 20, 2024 • 2:00 PM CET</div>
+                </div>
+                <div class="defense-item">
+                    <div class="defense-label">Defense ID</div>
+                    <div class="defense-value">DEF-2024-012-A</div>
+                </div>
+            </div>
+            <div class="defense-actions">
+                <button class="table-btn" style="background: rgba(255,255,255,0.2); color: white;">
+                    <i class="fas fa-calendar-plus"></i> Add to Calendar
+                </button>
+                <button class="table-btn" style="background: var(--green); color: var(--navy);">
+                    <i class="fas fa-video"></i> Join Defense
+                </button>
+                <button class="table-btn" style="background: transparent; border: 1px solid rgba(255,255,255,0.3); color: white;">
+                    <i class="fas fa-question-circle"></i> Preparation Guide
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="dashboard-footer">
+            <p>VALID Journal Dashboard • Last updated: Today at 11:45 AM</p>
+            <p>Need help? Contact <a href="mailto:support@valid-journal.org" style="color: var(--green);">support@valid-journal.org</a></p>
+        </div>
+    </main>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const dashboardSidebar = document.getElementById('dashboardSidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const dashboardContent = document.getElementById('dashboardContent');
+
+        menuToggle.addEventListener('click', () => {
+            dashboardSidebar.classList.toggle('active');
+            sidebarOverlay.classList.toggle('active');
+            menuToggle.innerHTML = dashboardSidebar.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        sidebarOverlay.addEventListener('click', () => {
+            dashboardSidebar.classList.remove('active');
+            sidebarOverlay.classList.remove('active');
+            menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+        });
+
+        // Profile Dropdown
+        const userProfile = document.getElementById('userProfile');
+        const profileDropdown = document.getElementById('profileDropdown');
+
+        userProfile.addEventListener('click', (e) => {
+            e.stopPropagation();
+            profileDropdown.classList.toggle('active');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!userProfile.contains(e.target) && !profileDropdown.contains(e.target)) {
+                profileDropdown.classList.remove('active');
+            }
+        });
+
+        // Notification Bell
+        const notificationBell = document.getElementById('notificationBell');
+        
+        notificationBell.addEventListener('click', () => {
+            alert('You have 3 new notifications:\n1. Review completed for VALID-2024-015\n2. Video defense reminder\n3. New message from editor');
+            
+            // Mark as read
+            notificationBell.querySelector('.notification-count').style.display = 'none';
+        });
+
+        // Update welcome message based on time
+        const welcomeHeading = document.querySelector('.welcome-message h1');
+        const currentHour = new Date().getHours();
+        let greeting = 'Welcome back';
+
+        if (currentHour < 12) greeting = 'Good morning';
+        else if (currentHour < 18) greeting = 'Good afternoon';
+        else greeting = 'Good evening';
+
+        welcomeHeading.innerHTML = `${greeting}, Shahariar! 👋`;
+
+        // Update last seen time
+        const updateTime = () => {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                hour12: true 
+            });
+            
+            const dateString = now.toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            document.querySelector('.dashboard-footer p').textContent = 
+                `VALID Journal Dashboard • Last updated: ${dateString} at ${timeString}`;
+        };
+
+        // Update every minute
+        updateTime();
+        setInterval(updateTime, 60000);
+
+        // Table row click
+        document.querySelectorAll('.papers-table tbody tr').forEach(row => {
+            row.addEventListener('click', function(e) {
+                if (!e.target.closest('.action-buttons')) {
+                    c8:57 PM 5/02/2026onst paperId = this.cells[0].textContent;
+                    alert(`Viewing details for paper: ${paperId}`);
+                }
+            });
+        });
+
+        // Action cards hover effect
+        document.querySelectorAll('.action-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Join Defense button
+        document.querySelector('.defense-actions .table-btn:nth-child(2)').addEventListener('click', function() {
+            const joinNow = confirm('Join video defense now?\n\nMeeting will start in a new window.');
+            if (joinNow) {
+                window.open('https://meet.valid-journal.org/def-2024-012', '_blank');
+            }
+        });
+    </script>
+</body>
+</html>

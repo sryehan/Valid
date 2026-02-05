@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VALID Journal - Video-authenticated AI Research & Defense</title>
+    <meta name="description" content="VALID Journal: First academic journal that embraces AI-assisted research with video defense validation. Submit your AI-generated papers with confidence.">
+    <meta name="keywords" content="AI research journal, video defense, academic publishing, AI-generated papers, research validation">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- All CSS in one style tag -->
+    <style>
+    /* ========== ALL CSS CODE HERE ========== */
+    
+    /* style.css content */
+    :root {
+        /* Color Palette */
+        --primary-navy: #0a1f44;
+        --secondary-navy: #1a2f5c;
+        --accent-green: #00d4aa;
+        --accent-green-dark: #00b894;
+        --light-bg: #f8f9fa;
+        --white: #ffffff;
+        --text-dark: #333333;
+        --text-light: #666666;
+        --border-color: #e1e5eb;
+        --shadow: 0 4px 12px rgba(10, 31, 68, 0.1);
+        --shadow-hover: 0 8px 24px rgba(10, 31, 68, 0.15);
+        
+        /* Typography */
+        --font-primary: 'Inter', 'Segoe UI', sans-serif;
+        --font-heading: 'Montserrat', 'Inter', sans-serif;
+        
+        /* Spacing */
+        --spacing-xs: 0.5rem;
+        --spacing-sm: 1rem;
+        --spacing-md: 2rem;
+        --spacing-lg: 3rem;
+        --spacing-xl: 5rem;
+    }
+
+    /* Reset & Base Styles */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: var(--font-primary);
+        line-height: 1.6;
+        color: var(--text-dark);
+        background-color: var(--white);
+    }
+
+    .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 var(--spacing-sm);
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-heading);
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: var(--spacing-sm);
+        color: var(--primary-navy);
+    }
+
+    h1 {
+        font-size: 3rem;
+        margin-bottom: var(--spacing-md);
+    }
+
+    h2 {
+        font-size: 2.5rem;
+        margin-bottom: var(--spacing-md);
+    }
+
+    h3 {
+        font-size: 1.75rem;
+        margin-bottom: var(--spacing-sm);
+    }
+
+    p {
+        margin-bottom: var(--spacing-sm);
+        color: var(--text-light);
+    }
+
+    a {
+        text-decoration: none;
+        color: var(--accent-green);
+        transition: color 0.3s ease;
+    }
+
+    a:hover {
+        color: var(--accent-green-dark);
+    }
+
+    /* Buttons */
+    .btn {
+        display: inline-block;
+        padding: 0.75rem 2rem;
+        background-color: var(--accent-green);
+        color: var(--white);
+        border: none;
+        border-radius: 4px;
+        font-family: var(--font-primary);
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+
+    .btn:hover {
+        background-color: var(--accent-green-dark);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+    }
+
+    .btn-outline {
+        background-color: transparent;
+        border: 2px solid var(--accent-green);
+        color: var(--accent-green);
+    }
+
+    .btn-outline:hover {
+        background-color: var(--accent-green);
+        color: var(--white);
+    }
+
+    .btn-large {
+        padding: 1rem 3rem;
+        font-size: 1.1rem;
+    }
+
+    /* Header & Navigation */
+    .navbar {
+        background-color: var(--primary-navy);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: var(--shadow);
+    }
+
+    .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-xs);
+        color: white;
+        text-decoration: none;
+    }
+
+    .logo-icon {
+        font-size: 1.8rem;
+        color: var(--accent-green);
+    }
+
+    .logo-text {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .logo-main {
+        font-size: 1.5rem;
+        font-weight: 700;
+        font-family: var(--font-heading);
+        color: var(--white);
+    }
+
+    .logo-sub {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    .nav-links {
+        display: flex;
+        gap: var(--spacing-md);
+        align-items: center;
+    }
+
+    .nav-link {
+        color: var(--white);
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .nav-link:hover, .nav-link.active {
+        color: var(--accent-green);
+        background-color: rgba(0, 212, 170, 0.1);
+    }
+
+    .btn-nav {
+        background-color: var(--accent-green);
+        color: var(--white);
+    }
+
+    .btn-nav:hover {
+        background-color: var(--accent-green-dark);
+    }
+
+    .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--white);
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+        background: linear-gradient(135deg, var(--primary-navy) 0%, var(--secondary-navy) 100%);
+        color: var(--white);
+        padding: var(--spacing-xl) 0;
+        text-align: center;
+    }
+
+    .hero-content {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .hero-badge {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-bottom: var(--spacing-md);
+        flex-wrap: wrap;
+    }
+
+    .hero-badge span {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .hero-title {
+        color: var(--white);
+        margin-bottom: var(--spacing-md);
+    }
+
+    .highlight {
+        color: var(--accent-green);
+    }
+
+    .hero-subtitle {
+        font-size: 1.25rem;
+        margin-bottom: var(--spacing-lg);
+        opacity: 0.9;
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-stats {
+        display: flex;
+        justify-content: center;
+        gap: var(--spacing-lg);
+        margin: var(--spacing-lg) 0;
+        flex-wrap: wrap;
+    }
+
+    .stat-item {
+        text-align: center;
+    }
+
+    .stat-number {
+        display: block;
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: var(--accent-green);
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+        opacity: 0.8;
+    }
+
+    .hero-actions {
+        display: flex;
+        gap: var(--spacing-sm);
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: var(--spacing-lg);
+    }
+
+    .hero-visual {
+        margin-top: var(--spacing-xl);
+    }
+
+    .process-animation {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+    }
+
+    .process-step {
+        text-align: center;
+    }
+
+    .step-icon {
+        width: 80px;
+        height: 80px;
+        background: rgba(0, 212, 170, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: var(--accent-green);
+        margin: 0 auto 1rem;
+    }
+
+    .process-arrow {
+        color: var(--accent-green);
+        font-size: 1.5rem;
+    }
+
+    /* AI Banner */
+    .ai-banner {
+        background-color: var(--accent-green);
+        color: var(--white);
+        padding: var(--spacing-md) 0;
+    }
+
+    .ai-banner-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--spacing-md);
+        flex-wrap: wrap;
+    }
+
+    .ai-icon {
+        font-size: 2rem;
+    }
+
+    .ai-text h3 {
+        color: var(--white);
+        margin-bottom: 0.5rem;
+    }
+
+    .ai-text p {
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 0;
+    }
+
+    .btn-outline-light {
+        background: transparent;
+        border: 2px solid var(--white);
+        color: var(--white);
+    }
+
+    .btn-outline-light:hover {
+        background: var(--white);
+        color: var(--accent-green);
+    }
+
+    /* Sections */
+    .section {
+        padding: var(--spacing-xl) 0;
+    }
+
+    .bg-light {
+        background-color: var(--light-bg);
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: var(--spacing-xl);
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: var(--spacing-md);
+    }
+
+    .section-subtitle {
+        text-align: center;
+        max-width: 600px;
+        margin: 0 auto;
+        color: var(--text-light);
+    }
+
+    /* Features Grid */
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: var(--spacing-lg);
+    }
+
+    .feature-card {
+        background: var(--white);
+        border-radius: 8px;
+        padding: var(--spacing-lg);
+        box-shadow: var(--shadow);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-top: 4px solid var(--accent-green);
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-hover);
+    }
+
+    .feature-icon {
+        font-size: 2.5rem;
+        color: var(--accent-green);
+        margin-bottom: var(--spacing-md);
+    }
+
+    .feature-list {
+        list-style: none;
+        margin-top: var(--spacing-md);
+    }
+
+    .feature-list li {
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .feature-list i {
+        color: var(--accent-green);
+    }
+
+    /* Process Timeline */
+    .process-timeline {
+        position: relative;
+        max-width: 800px;
+        margin: var(--spacing-xl) auto;
+    }
+
+    .process-timeline::before {
+        content: '';
+        position: absolute;
+        left: 30px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: var(--accent-green);
+    }
+
+    .timeline-item {
+        position: relative;
+        padding-left: 80px;
+        margin-bottom: var(--spacing-xl);
+    }
+
+    .timeline-number {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 60px;
+        height: 60px;
+        background: var(--accent-green);
+        color: var(--white);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+
+    /* Benefits Grid */
+    .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: var(--spacing-lg);
+    }
+
+    .benefit-card {
+        text-align: center;
+        padding: var(--spacing-lg);
+        background: var(--white);
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+    }
+
+    .benefit-icon {
+        font-size: 2.5rem;
+        color: var(--accent-green);
+        margin-bottom: var(--spacing-md);
+    }
+
+    /* Testimonials */
+    .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: var(--spacing-lg);
+    }
+
+    .testimonial-card {
+        background: var(--white);
+        border-radius: 8px;
+        padding: var(--spacing-lg);
+        box-shadow: var(--shadow);
+    }
+
+    .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-sm);
+        margin-top: var(--spacing-md);
+    }
+
+    .author-avatar {
+        width: 50px;
+        height: 50px;
+        background: var(--accent-green);
+        color: var(--white);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+    }
+
+    /* CTA Section */
+    .cta {
+        background: linear-gradient(135deg, var(--primary-navy) 0%, var(--secondary-navy) 100%);
+        color: var(--white);
+        text-align: center;
+    }
+
+    .cta-title {
+        color: var(--white);
+    }
+
+    .cta-subtitle {
+        color: rgba(255, 255, 255, 0.9);
+        max-width: 600px;
+        margin: 0 auto var(--spacing-lg);
+    }
+
+    .cta-stats {
+        display: flex;
+        justify-content: center;
+        gap: var(--spacing-lg);
+        margin: var(--spacing-lg) 0;
+        flex-wrap: wrap;
+    }
+
+    .cta-stat {
+        text-align: center;
+    }
+
+    .cta-stat-number {
+        display: block;
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: var(--accent-green);
+    }
+
+    .cta-actions {
+        display: flex;
+        gap: var(--spacing-sm);
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: var(--spacing-lg) 0;
+    }
+
+    .btn-xl {
+        padding: 1rem 2.5rem;
+        font-size: 1.1rem;
+    }
+
+    .cta-note {
+        color: rgba(255, 255, 255, 0.8);
+        margin-top: var(--spacing-md);
+    }
+
+    /* Footer */
+    .footer {
+        background-color: var(--primary-navy);
+        color: var(--white);
+        padding: var(--spacing-xl) 0;
+    }
+
+    .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: var(--spacing-lg);
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .footer-logo {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-sm);
+        margin-bottom: var(--spacing-md);
+    }
+
+    .footer-logo i {
+        font-size: 2.5rem;
+        color: var(--accent-green);
+    }
+
+    .footer-logo h3 {
+        color: var(--white);
+        margin-bottom: 0;
+    }
+
+    .footer-logo p {
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 0;
+    }
+
+    .footer-description {
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: var(--spacing-md);
+    }
+
+    .footer-social {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .footer-social a {
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        transition: all 0.3s ease;
+    }
+
+    .footer-social a:hover {
+        background: var(--accent-green);
+        transform: translateY(-3px);
+    }
+
+    .footer-col h4 {
+        color: var(--white);
+        margin-bottom: var(--spacing-md);
+        border-bottom: 2px solid var(--accent-green);
+        padding-bottom: 0.5rem;
+    }
+
+    .footer-links {
+        list-style: none;
+    }
+
+    .footer-links li {
+        margin-bottom: 0.75rem;
+    }
+
+    .footer-links a {
+        color: rgba(255, 255, 255, 0.8);
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .footer-links a:hover {
+        color: var(--accent-green);
+        padding-left: 5px;
+    }
+
+    .footer-contact p {
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .footer-newsletter h5 {
+        color: var(--white);
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .newsletter-form {
+        display: flex;
+        gap: 0;
+    }
+
+    .newsletter-form input {
+        flex: 1;
+        padding: 0.75rem;
+        border: none;
+        border-radius: 4px 0 0 4px;
+    }
+
+    .newsletter-form button {
+        background: var(--accent-green);
+        color: var(--white);
+        border: none;
+        padding: 0 1.5rem;
+        border-radius: 0 4px 4px 0;
+        cursor: pointer;
+    }
+
+    .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: var(--spacing-md);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .footer-copyright p {
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 0.5rem;
+    }
+
+    .footer-legal {
+        display: flex;
+        gap: var(--spacing-md);
+        flex-wrap: wrap;
+    }
+
+    .footer-legal a {
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+    .footer-legal a:hover {
+        color: var(--accent-green);
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 991px) {
+        .nav-links {
+            position: fixed;
+            top: 70px;
+            left: -100%;
+            width: 100%;
+            background-color: var(--primary-navy);
+            flex-direction: column;
+            padding: var(--spacing-lg);
+            transition: left 0.3s ease;
+            z-index: 999;
+        }
+        
+        .nav-links.active {
+            left: 0;
+        }
+        
+        .mobile-menu-btn {
+            display: block;
+        }
+        
+        .process-timeline::before {
+            left: 20px;
+        }
+        
+        .timeline-item {
+            padding-left: 60px;
+        }
+        
+        .timeline-number {
+            width: 40px;
+            height: 40px;
+            font-size: 1.25rem;
+        }
+    }
+
+    @media (max-width: 767px) {
+        h1 {
+            font-size: 2.25rem;
+        }
+        
+        h2 {
+            font-size: 1.75rem;
+        }
+        
+        .hero-stats {
+            gap: var(--spacing-md);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+        }
+        
+        .hero-actions, .cta-actions {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-bottom {
+            flex-direction: column;
+            gap: var(--spacing-md);
+            text-align: center;
+        }
+    }
+
+    @media (max-width: 575px) {
+        h1 {
+            font-size: 2rem;
+        }
+        
+        .process-animation {
+            gap: 1rem;
+        }
+        
+        .step-icon {
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+        }
+        
+        .timeline-item {
+            padding-left: 50px;
+        }
+    }
+    </style>
+</head>
+<body>
+    <!-- Rest of your HTML code remains exactly the same -->
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-shield-check"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">VALID</span>
+                    <span class="logo-sub">Journal</span>
+                </div>
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Home</a>
+                <a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> About</a>
+                <a href="guidelines.html" class="nav-link"><i class="fas fa-file-alt"></i> Guidelines</a>
+                <a href="editorial-board.html" class="nav-link"><i class="fas fa-users"></i> Editorial Board</a>
+                <a href="submit.html" class="nav-link btn-nav"><i class="fas fa-paper-plane"></i> Submit Paper</a>
+                <a href="login.html" class="nav-link"><i class="fas fa-sign-in-alt"></i> Login</a>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span><i class="fas fa-bolt"></i> Revolutionary</span>
+                    <span><i class="fas fa-video"></i> Video Defense</span>
+                </div>
+                
+                <h1 class="hero-title">
+                    Validating the Future of <span class="highlight">Research</span>
+                </h1>
+                
+                <p class="hero-subtitle">
+                    Welcome to <strong>VALID</strong>: Journal of Video-authenticated AI Logical Innovations & Defense. 
+                    We're pioneering a new era of academic publishing where AI-assisted research is embraced, 
+                    and integrity is verified through live video defense.
+                </p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="0">0</span>
+                        <span class="stat-label">Papers Published</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="100">0</span>
+                        <span class="stat-label">Expert Reviewers</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="24">0</span>
+                        <span class="stat-label">Hour Average Review</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="98">0</span>
+                        <span class="stat-label">% Author Satisfaction</span>
+                    </div>
+                </div>
+                
+                <div class="hero-actions">
+                    <a href="submit.html" class="btn btn-primary btn-lg">
+                        <i class="fas fa-paper-plane"></i> Submit Your Paper
+                    </a>
+                    <a href="#how-it-works" class="btn btn-outline btn-lg">
+                        <i class="fas fa-play-circle"></i> How It Works
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="process-animation">
+                    <div class="process-step">
+                        <div class="step-icon"><i class="fas fa-robot"></i></div>
+                        <div class="step-text">AI Writing</div>
+                    </div>
+                    <div class="process-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="process-step">
+                        <div class="step-icon"><i class="fas fa-video"></i></div>
+                        <div class="step-text">Video Proof</div>
+                    </div>
+                    <div class="process-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="process-step">
+                        <div class="step-icon"><i class="fas fa-shield-alt"></i></div>
+                        <div class="step-text">Live Defense</div>
+                    </div>
+                    <div class="process-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="process-step">
+                        <div class="step-icon"><i class="fas fa-check-circle"></i></div>
+                        <div class="step-text">Validated</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- AI Policy Banner -->
+    <section class="ai-banner">
+        <div class="container">
+            <div class="ai-banner-content">
+                <div class="ai-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="ai-text">
+                    <h3>AI-FRIENDLY POLICY</h3>
+                    <p>We welcome AI-generated content. No more rejection for using AI tools. We validate the research, not just the text.</p>
+                </div>
+                <a href="guidelines.html#ai-policy" class="btn btn-outline-light">
+                    Read Our AI Policy <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section features" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Revolutionary 4-Pillar Approach</h2>
+                <p class="section-subtitle">Transforming academic publishing through transparency and validation</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>AI-Friendly Publishing</h3>
+                        <p>Embrace AI as a research tool without fear of rejection. We focus on validating your logic, not policing your writing process.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check-circle"></i> GPT/ChatGPT accepted</li>
+                            <li><i class="fas fa-check-circle"></i> AI-assisted writing encouraged</li>
+                            <li><i class="fas fa-check-circle"></i> Focus on research integrity</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Video-Authenticated Process</h3>
+                        <p>Submit a "Proof of Process" video demonstrating your research methodology, code execution, or experiment setup.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check-circle"></i> 5-10 minute demonstration</li>
+                            <li><i class="fas fa-check-circle"></i> Show your research workflow</li>
+                            <li><i class="fas fa-check-circle"></i> Transparent methodology</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Live Video Defense</h3>
+                        <p>Defend your research in a real-time video session with our expert reviewers. Prove your understanding and methodology.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check-circle"></i> 30-minute defense session</li>
+                            <li><i class="fas fa-check-circle"></i> Interactive Q&A</li>
+                            <li><i class="fas fa-check-circle"></i> Instant feedback</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Paid Peer-Review</h3>
+                        <p>Our expert reviewers are compensated for their time, ensuring thorough, high-quality, and rapid evaluations.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check-circle"></i> Expert compensation</li>
+                            <li><i class="fas fa-check-circle"></i> Fast turnaround (24-72 hours)</li>
+                            <li><i class="fas fa-check-circle"></i> Quality assurance</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section process bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">The VALID Publication Process</h2>
+                <p class="section-subtitle">From submission to publication in 4 simple steps</p>
+            </div>
+            
+            <div class="process-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-number">1</div>
+                    <div class="timeline-content">
+                        <h3>Submit Paper & Video</h3>
+                        <p>Submit your manuscript (AI-generated text is welcome) along with a "Proof of Process" video demonstrating your research methodology.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-number">2</div>
+                    <div class="timeline-content">
+                        <h3>Paid Peer Review</h3>
+                        <p>Our compensated experts review your work within 24-72 hours, focusing on research validity rather than writing style.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-number">3</div>
+                    <div class="timeline-content">
+                        <h3>Live Video Defense</h3>
+                        <p>Schedule a 30-minute video call to defend your research methodology and answer questions from reviewers.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-number">4</div>
+                    <div class="timeline-content">
+                        <h3>Publication & Validation</h3>
+                        <p>Upon successful defense, your paper is published with a "VALID Verified" badge and DOI. Earn your validation certificate.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="section benefits">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Publish with VALID?</h2>
+                <p class="section-subtitle">Join the future of transparent, credible academic publishing</p>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Lightning-Fast Review</h3>
+                    <p>Our paid reviewers provide feedback within 24-72 hours, not weeks or months.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Enhanced Credibility</h3>
+                    <p>Video defense provides undeniable proof of your research capabilities and understanding.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>AI Tool Acceptance</h3>
+                    <p>Use modern AI tools without fear of rejection. We validate ideas, not just writing.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3>Fair Compensation</h3>
+                    <p>Reviewers are paid fairly, ensuring high-quality feedback and professional service.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Global Recognition</h3>
+                    <p>Published papers receive a unique "VALID Verified" badge recognized worldwide.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Career Advancement</h3>
+                    <p>VALID publications demonstrate research competence beyond traditional metrics.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">What Researchers Say</h2>
+                <p class="section-subtitle">Hear from early adopters of our revolutionary system</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"VALID's video defense system gave my AI-assisted research the credibility it needed. The process was transparent and fair."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">DR</div>
+                        <div class="author-info">
+                            <h4>Dr. Maria Rodriguez</h4>
+                            <p>AI Researcher, Stanford University</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"As a reviewer, I appreciate being compensated for my time. This ensures I can provide thorough, high-quality feedback."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JS</div>
+                        <div class="author-info">
+                            <h4>Prof. James Smith</h4>
+                            <p>Reviewer, MIT</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"Finally a journal that understands the reality of modern research. Using AI tools shouldn't invalidate quality research."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">LT</div>
+                        <div class="author-info">
+                            <h4>Dr. Lisa Thompson</h4>
+                            <p>PhD Candidate, University of Oxford</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Publish with Confidence?</h2>
+                <p class="cta-subtitle">
+                    Join hundreds of researchers who have embraced the future of academic publishing. 
+                    Submit your AI-assisted research and defend it with pride.
+                </p>
+                
+                <div class="cta-stats">
+                    <div class="cta-stat">
+                        <span class="cta-stat-number">100%</span>
+                        <span class="cta-stat-label">AI Acceptance</span>
+                    </div>
+                    <div class="cta-stat">
+                        <span class="cta-stat-number">24-72h</span>
+                        <span class="cta-stat-label">Review Time</span>
+                    </div>
+                    <div class="cta-stat">
+                        <span class="cta-stat-number">€250-500</span>
+                        <span class="cta-stat-label">Reviewer Payment</span>
+                    </div>
+                </div>
+                
+                <div class="cta-actions">
+                    <a href="submit.html" class="btn btn-primary btn-xl">
+                        <i class="fas fa-paper-plane"></i> Submit Your Paper Now
+                    </a>
+                    <a href="guidelines.html" class="btn btn-outline btn-xl">
+                        <i class="fas fa-book"></i> Read Submission Guidelines
+                    </a>
+                </div>
+                
+                <p class="cta-note">
+                    <i class="fas fa-clock"></i> Next submission deadline: <strong>February 28, 2024</strong>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-shield-check"></i>
+                        <div>
+                            <h3>VALID Journal</h3>
+                            <p>Video-authenticated AI Research</p>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Pioneering transparent, credible academic publishing through 
+                        AI-friendly policies and video defense validation.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>For Authors</h4>
+                    <ul class="footer-links">
+                        <li><a href="submit.html"><i class="fas fa-arrow-right"></i> Submit Paper</a></li>
+                        <li><a href="guidelines.html"><i class="fas fa-arrow-right"></i> Submission Guidelines</a></li>
+                        <li><a href="apc.html"><i class="fas fa-arrow-right"></i> APC Information</a></li>
+                        <li><a href="#"><i class="fas fa-arrow-right"></i> Video Defense FAQ</a></li>
+                        <li><a href="#"><i class="fas fa-arrow-right"></i> AI Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>For Reviewers</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-arrow-right"></i> Become a Reviewer</a></li>
+                        <li><a href="#"><i class="fas fa-arrow-right"></i> Reviewer Benefits</a></li>
+                        <li><a href="#"><i class="fas fa-arrow-right"></i> Review Guidelines</a></li>
+                        <li><a href="#"><i class="fas fa-arrow-right"></i> Payment Information</a></li>
+                        <li><a href="#"><i class="fas fa-arrow-right"></i> Reviewer Dashboard</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-envelope"></i> contact@valid-journal.org</p>
+                        <p><i class="fas fa-submissions"></i> submissions@valid-journal.org</p>
+                        <p><i class="fas fa-phone"></i> +49 123 456 7890</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Villingen-Schwenningen, Germany</p>
+                    </div>
+                    <div class="footer-newsletter">
+                        <h5>Stay Updated</h5>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Your email address" required>
+                            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2024 VALID: Journal of Video-authenticated AI Logical Innovations & Defense. All rights reserved.</p>
+                    <p>ISSN: [Pending] | DOI Prefix: [Pending] | Founder: <strong>Shahariar Ryehan</strong></p>
+                </div>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Ethical Guidelines</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+
+        // Animated counters for hero stats
+        document.addEventListener('DOMContentLoaded', function() {
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 200;
+            
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-count');
+                    const count = +counter.innerText;
+                    const increment = target / speed;
+                    
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + increment);
+                        setTimeout(updateCount, 1);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                
+                // Start counter when in viewport
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            updateCount();
+                            observer.unobserve(counter);
+                        }
+                    });
+                });
+                
+                observer.observe(counter);
+            });
+            
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Newsletter form submission
+            const newsletterForm = document.querySelector('.newsletter-form');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const email = this.querySelector('input[type="email"]').value;
+                    
+                    // Show success message
+                    const button = this.querySelector('button');
+                    const originalHTML = button.innerHTML;
+                    button.innerHTML = '<i class="fas fa-check"></i>';
+                    button.style.backgroundColor = '#2ecc71';
+                    
+                    setTimeout(() => {
+                        button.innerHTML = originalHTML;
+                        button.style.backgroundColor = '';
+                        this.reset();
+                    }, 2000);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
